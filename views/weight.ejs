@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Weight Converter</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h1>Weight Converter</h1>
+            <nav>
+                <a href="/length">Length</a> | <a href="/weight">Weight</a> |
+                <a href="/temperature">Temperature</a>
+            </nav>
+            <form
+                action="/weight"
+                method="POST"
+                target="_self"
+                id="convertor-form"
+            >
+                <label for="value">Value:</label>
+                <input
+                    type="number"
+                    id="value"
+                    name="value"
+                    step="any"
+                    required
+                />
+
+                <label for="fromUnit">From:</label>
+                <select id="fromUnit" name="fromUnit" required>
+                    <option value="milligram">Milligram</option>
+                    <option value="gram">Gram</option>
+                    <option value="kilogram">Kilogram</option>
+                    <option value="ounce">Ounce</option>
+                    <option value="pound">Pound</option>
+                </select>
+
+                <label for="toUnit">To:</label>
+                <select id="toUnit" name="toUnit" required>
+                    <option value="milligram">Milligram</option>
+                    <option value="gram">Gram</option>
+                    <option value="kilogram">Kilogram</option>
+                    <option value="ounce">Ounce</option>
+                    <option value="pound">Pound</option>
+                </select>
+
+                <button type="submit">Convert</button>
+            </form>
+
+            <p class="result"></p>
+        </div>
+
+        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+        <script src="/browser.js"></script>
+    </body>
+</html>
